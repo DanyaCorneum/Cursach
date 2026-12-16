@@ -7,7 +7,7 @@ const router = useRouter()
 
 <template>
 	<Button type="button" @click="router.push({ name: 'home' })"
-		>←</Button
+		>Назад ←</Button
 	>
 </template>
 

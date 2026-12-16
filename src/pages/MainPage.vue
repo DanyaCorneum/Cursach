@@ -4,12 +4,14 @@ import { useStudentsStore } from '@/stores/students'
 import TaskCreator from '@/components/TaskCreator.vue'
 import Button from '@/components/Button.vue'
 import TaskSearch from '@/components/TaskSearch.vue'
+import FilterStudents from '@/components/FilterStudents.vue'
 import TaskTracker from '@/components/TaskTracker.vue'
 import { computed, ref } from 'vue'
 import type { Students } from '@/types/Student.interface.ts'
 
 const studentsStore = useStudentsStore()
 const searchInput = ref('')
+const searchField = ref<'name' | 'phone'>('name')
 const selectedStudents = ref<string[]>([])
 function deleteSelectedStudents() {
 	for (const id of selectedStudents.value) {
@@ -24,12 +26,17 @@ const selectedCount = computed(
 		).length,
 )
 const students = computed<Array<Students>>(() => {
-	const query = searchInput.value.trim().toLocaleLowerCase()
-	return studentsStore.students.filter((student) =>
-		(student.firstName + student.lastName)
-			.toLocaleLowerCase()
-			.includes(query),
-	)
+	const query = searchInput.value.trim().toLocaleLowerCase().replace(/\s+/g, ' ')
+	if (!query) return studentsStore.students
+	return studentsStore.students.filter((student) => {
+		if (searchField.value === 'phone') {
+			const digits = query.replace(/\D/g, '')
+			return digits.length > 0 && student.phoneNumber.replace(/\D/g, '').includes(digits)
+		}
+		const name = `${student.firstName} ${student.lastName}`.toLocaleLowerCase()
+		const reversedName = `${student.lastName} ${student.firstName}`.toLocaleLowerCase()
+		return name.includes(query) || reversedName.includes(query)
+	})
 })
 </script>
 
@@ -37,7 +44,7 @@ const students = computed<Array<Students>>(() => {
 	<h1>Students Tracker для курсовой</h1>
 	<h3>Очень хочу хорошую оценку</h3>
 	<main class="main">
-		<div class="search"><TaskSearch v-model="searchInput" /></div>
+		<div class="search"><TaskSearch v-model="searchInput" /><FilterStudents v-model="searchField" /></div>
 		<div class="student-list">
 			<TaskTracker
 				:completed="selectedCount"
@@ -74,7 +81,11 @@ h3 {
 .search {
 	grid-column: 1 / -1;
 	grid-row: 1;
+	display: flex;
+	gap: 10px;
+	min-width: 0;
 }
+.search > :deep(.input-wrapper) { flex: 1; min-width: 0; }
 .student-list {
 	grid-column: 2;
 	grid-row: 2;

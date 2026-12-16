@@ -1,13 +1,23 @@
 ﻿import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import type { Students } from '@/types/Student.interface.ts'
+import { mockStudents } from './mockStudents'
 
 export const useStudentsStore = defineStore('students', () => {
 	const students = ref<Students[]>([])
 
 	function getStudents () : Students[] {
 		try {
-			const stored = JSON.parse(localStorage.getItem('students') ?? '[]')
+			const raw = localStorage.getItem('students')
+			const initialized = localStorage.getItem('students-mocks-initialized')
+			const stored = raw === null ? [] : JSON.parse(raw)
+			if (!initialized && Array.isArray(stored) && stored.length === 0) {
+				students.value = structuredClone(mockStudents)
+				localStorage.setItem('students', JSON.stringify(students.value))
+				localStorage.setItem('students-mocks-initialized', '1')
+				return students.value
+			}
+			localStorage.setItem('students-mocks-initialized', '1')
 			students.value = Array.isArray(stored) ? stored : []
 		} catch {
 			students.value = []

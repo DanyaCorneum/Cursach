@@ -15,6 +15,7 @@ const router = createRouter({
 			path: '/students/:id',
 			component: StudentPage,
 			name: 'students',
+			props: true,
 		},
 		{ path: '/:pathMatch(.*)*', component: NotFound, name: 'not-found' },
 	],
