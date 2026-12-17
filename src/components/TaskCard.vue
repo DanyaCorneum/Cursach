@@ -1,13 +1,8 @@
 <script setup lang="ts">
 import Checkbox from './Checkbox.vue'
+import type { TaskCardProps } from '@/types/ComponentProps'
 
-defineProps<{
-	title: string
-	description?: string
-	id: string
-	sex: string
-	phoneNumber: string
-}>()
+defineProps<TaskCardProps>()
 
 const completed = defineModel<boolean>({ default: false })
 </script>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const model = defineModel<'name' | 'phone'>({ default: 'name' })
+import type { StudentSearchField } from '@/types/StudentForm'
+
+const model = defineModel<StudentSearchField>({ default: 'name' })
 </script>
 
 <template>

@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import type { InputProps } from '@/types/ComponentProps'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ icon?: string }>()
+const props = defineProps<InputProps>()
 import iconperson from 'bootstrap-icons/icons/person.svg?raw'
 import iconperson_vcard from 'bootstrap-icons/icons/person-vcard.svg?raw'
 import icongender_ambiguous from 'bootstrap-icons/icons/gender-ambiguous.svg?raw'

@@ -1,19 +1,11 @@
 <script setup lang="ts">
-import type { Students } from '@/types/Student.interface.ts'
 import TaskCard from '@/components/TaskCard.vue'
+import { useStudentSelection } from '@/composables/useStudentSelection'
+import type { TaskContainerProps } from '@/types/ComponentProps'
 
-defineProps<{
-	students: Array<
-		Pick<Students, 'id' | 'firstName' | 'lastName' | 'sex' | 'phoneNumber'>
-	>
-}>()
+defineProps<TaskContainerProps>()
 const selected = defineModel<string[]>({ default: () => [] })
-
-function setSelected(id: string, checked: boolean) {
-	selected.value = checked
-		? [...selected.value, id]
-		: selected.value.filter((item) => item !== id)
-}
+const { setSelected } = useStudentSelection(selected)
 </script>
 
 <template>

@@ -1,15 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { useSelectionProgress } from '@/composables/useStudentSelection'
+import type { TaskTrackerProps } from '@/types/ComponentProps'
 
-const props = defineProps<{ completed: number; total: number }>()
-const percentage = computed(() =>
-	props.total > 0
-		? Math.min(
-				100,
-				Math.max(0, Math.round((props.completed / props.total) * 100)),
-			)
-		: 0,
-)
+const props = defineProps<TaskTrackerProps>()
+const { percentage } = useSelectionProgress(props)
 </script>
 
 <template>

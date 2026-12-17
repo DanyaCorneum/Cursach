@@ -1,43 +1,21 @@
 <script setup lang="ts">
 import TaskContainer from '@/components/TaskContainer.vue'
-import { useStudentsStore } from '@/stores/students'
 import TaskCreator from '@/components/TaskCreator.vue'
 import Button from '@/components/Button.vue'
 import TaskSearch from '@/components/TaskSearch.vue'
 import FilterStudents from '@/components/FilterStudents.vue'
 import TaskTracker from '@/components/TaskTracker.vue'
-import { computed, ref } from 'vue'
-import type { Students } from '@/types/Student.interface.ts'
+import { useStudentList } from '@/composables/useStudentList'
 
-const studentsStore = useStudentsStore()
-const searchInput = ref('')
-const searchField = ref<'name' | 'phone'>('name')
-const selectedStudents = ref<string[]>([])
-function deleteSelectedStudents() {
-	for (const id of selectedStudents.value) {
-		studentsStore.removeStudent(id)
-	}
-	selectedStudents.value = []
-}
-const selectedCount = computed(
-	() =>
-		studentsStore.students.filter((student) =>
-			selectedStudents.value.includes(student.id),
-		).length,
-)
-const students = computed<Array<Students>>(() => {
-	const query = searchInput.value.trim().toLocaleLowerCase().replace(/\s+/g, ' ')
-	if (!query) return studentsStore.students
-	return studentsStore.students.filter((student) => {
-		if (searchField.value === 'phone') {
-			const digits = query.replace(/\D/g, '')
-			return digits.length > 0 && student.phoneNumber.replace(/\D/g, '').includes(digits)
-		}
-		const name = `${student.firstName} ${student.lastName}`.toLocaleLowerCase()
-		const reversedName = `${student.lastName} ${student.firstName}`.toLocaleLowerCase()
-		return name.includes(query) || reversedName.includes(query)
-	})
-})
+const {
+	searchInput,
+	searchField,
+	selectedStudents,
+	selectedCount,
+	totalCount,
+	students,
+	deleteSelectedStudents,
+} = useStudentList()
 </script>
 
 <template>
@@ -48,7 +26,7 @@ const students = computed<Array<Students>>(() => {
 		<div class="student-list">
 			<TaskTracker
 				:completed="selectedCount"
-				:total="studentsStore.students.length"
+				:total="totalCount"
 			/>
 			<TaskContainer
 				v-model="selectedStudents"

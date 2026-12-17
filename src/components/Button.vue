@@ -1,5 +1,7 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ variant?: 'primary' | 'success' | 'danger' | 'warning' | 'secondary' }>(), {
+import type { ButtonProps } from '@/types/ComponentProps'
+
+withDefaults(defineProps<ButtonProps>(), {
 	variant: 'primary',
 })
 </script>
